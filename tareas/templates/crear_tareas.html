@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load widget_tweaks %}
+{% block title %}Crear tarea{% endblock %}
+
+{% block content %}
+<div class="col-md-8 mx-auto">
+  <div class="card shadow-lg border-0 rounded-3">
+    <div class="card-body p-4">
+      <h2 class="mb-4 text-center text-primary border-bottom pb-2">➕ Nueva tarea</h2>
+
+      <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+          {{ form.titulo.label_tag }} 
+          {{ form.titulo|add_class:"form-control shadow-sm" }}
+        </div>
+        <div class="mb-3">
+          {{ form.descripcion.label_tag }} 
+          {{ form.descripcion|add_class:"form-control shadow-sm" }}
+        </div>
+        <div class="form-check mb-3">
+          {{ form.importante|add_class:"form-check-input" }}
+          {{ form.importante.label_tag }}
+        </div>
+        <div class="d-grid">
+          <button class="btn btn-primary btn-lg">🚀 Guardar tarea</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
